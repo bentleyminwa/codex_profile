@@ -1,0 +1,19 @@
+:root { color-scheme: light; }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--page-bg);
+  background-image: radial-gradient(var(--texture-dot) 0.8px, transparent 0.8px);
+  background-size: 9px 9px;
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+:where(body, button, a, .card-face, .switch-track, .switch-knob, .site-header, .site-footer) {
+  transition: background-color var(--theme-duration), color var(--theme-duration), border-color var(--theme-duration);
+}
+.clipboard-field {
+  position: fixed;
+  top: 0;
+  left: -9999px;
+}

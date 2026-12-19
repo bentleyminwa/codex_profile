@@ -1,0 +1,56 @@
+body {
+  display: grid;
+  grid-template-rows: var(--header-height) minmax(0, 1fr) var(--footer-height);
+}
+.site-header {
+  border-bottom: 1px solid var(--text);
+}
+.header-inner, .site-footer {
+  width: min(100%, calc(var(--page-max) + 2 * var(--page-gutter)));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.page-layout {
+  width: min(calc(100% - 2 * var(--page-gutter)), var(--page-max));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--content-max));
+  column-gap: clamp(40px, 6vw, 110px);
+  align-items: center;
+}
+.object-section {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.object-stage {
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+  width: 100%;
+  height: calc((var(--strap) + var(--clip-height) + var(--card-height)) * var(--s) + var(--stage-clearance));
+  flex: none;
+}
+:root[data-theme='dark'] .object-stage {
+  background: radial-gradient(
+    ellipse 280px 330px at 50% calc((var(--strap) + var(--clip-height) + var(--card-height) / 2) * var(--s)),
+    var(--lamp), transparent
+  );
+}
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  font: 400 var(--type-xs)/1.4 var(--font-mono);
+}

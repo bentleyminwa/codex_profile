@@ -1,0 +1,39 @@
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--muted);
+  font: 500 var(--type-xs)/1.3 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.wordmark-id { color: var(--text); font-weight: 600; }
+.wordmark-divider { color: var(--muted); }
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: 0;
+  padding: 9px 0 9px 9px;
+  color: var(--muted);
+  font: 500 var(--type-xs)/1 var(--font-mono);
+  letter-spacing: 0.14em;
+}
+.switch-track {
+  display: inline-flex;
+  align-items: center;
+  width: 38px;
+  height: 21px;
+  padding: 3px;
+  border: 1px solid var(--muted);
+  border-radius: 20px;
+}
+.switch-knob {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background-color: var(--text);
+  transition: transform var(--theme-duration), background-color var(--theme-duration);
+}
+:root[data-theme='dark'] .switch-knob { transform: translateX(16px); }

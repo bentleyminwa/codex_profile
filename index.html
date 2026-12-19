@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Minwa Bentley, Software Engineer — personal identity and contact details."
+    />
+    <script src="./src/scripts/boot/theme-init.js"></script>
+    <link rel="stylesheet" href="./src/styles/main.css" />
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <title>Minwa Bentley — Personal identity</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="wordmark">
+          <span class="wordmark-id">BM/0001</span
+          ><span class="wordmark-divider">—</span><span>Personal identity</span>
+        </div>
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          role="switch"
+          aria-label="Dark theme"
+          aria-checked="false"
+        >
+          <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+          <span class="theme-label" id="theme-label" aria-hidden="true">LIGHT</span>
+        </button>
+      </div>
+    </header>
+    <main class="page-layout">
+      <section class="object-section" aria-label="Interactive identity card">
+        <div class="object-stage" id="object-stage">
+          <div class="pin" id="pin" aria-hidden="true"></div>
+          <div class="pendulum" id="pendulum">
+            <div class="strap" aria-hidden="true">
+              <span>MINWA · BM/0001 · MINWA</span>
+            </div>
+            <div class="clip" aria-hidden="true">
+              <svg viewBox="0 0 32 30" fill="none">
+                <rect x="6" y="2" width="20" height="17" rx="6" stroke="currentColor" stroke-width="2"/>
+                <rect x="11" y="16" width="10" height="11" rx="2" fill="currentColor"/>
+              </svg>
+            </div>
+            <div
+              class="card-grip"
+              id="card-grip"
+              role="group"
+              aria-label="Identity card"
+            >
+              <div class="card-flipper" id="card-flipper">
+                <div
+                  class="card-face card-front"
+                  id="card-front"
+                  aria-hidden="false"
+                >
+                  <div class="card-top">
+                    <strong class="card-brand">MINWA</strong
+                    ><span>BM/0001</span>
+                  </div>
+                  <div class="portrait-frame">
+                    <span
+                      class="portrait-fallback"
+                      id="portrait-fallback"
+                      hidden
+                      >Portrait</span
+                    >
+                    <img
+                      id="portrait"
+                      src="./assets/images/portrait.jpg"
+                      alt="Portrait of Minwa Bentley"
+                    />
+                  </div>
+                  <div class="card-name">
+                    <span id="card-given">Minwa</span><br /><span
+                      id="card-family"
+                      >Bentley</span
+                    >
+                  </div>
+                  <div class="card-role" id="card-role">SOFTWARE ENGINEER</div>
+                  <div class="card-bottom">
+                    <span class="signature" id="card-signature">B. Minwa</span
+                    ><span>ISSUED 2026</span>
+                  </div>
+                </div>
+                <div
+                  class="card-face card-back"
+                  id="card-back"
+                  aria-hidden="true"
+                >
+                  <div class="card-top">
+                    <strong>HOLDER</strong><span>BM/0001</span>
+                  </div>
+                  <div class="mag-stripe" aria-hidden="true"></div>
+                  <p class="card-quote">
+                    “I start with the people who'll use it, then engineer backwards from there.”
+                  </p>
+                  <div class="back-bottom">
+                    <span>IF FOUND, RETURN TO</span
+                    ><span class="back-email" id="back-email"
+                      >bentleyminwa@gmail.com</span
+                    ><span class="back-number">1/1</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="figure-note" aria-hidden="true">
+            <strong>Fig. 01 — The object</strong
+            ><span>Drag it. Let it swing.<br />Tap to turn it over.</span
+            ><svg viewBox="0 0 70 24" fill="none">
+              <path
+                d="M1 4c20 0 33 18 64 12m-9-6 10 6-9 6"
+                stroke="currentColor"
+                stroke-width="1.3"
+              />
+            </svg>
+          </div>
+        </div>
+        <div class="card-controls">
+          <button class="control-button" id="turn-card" type="button">
+            <svg class="control-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 8a6 6 0 1 1 1 6M4 3v5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="control-label">Turn it over</span>
+          </button>
+          <button class="control-button" id="swing-card" type="button">
+            <svg class="control-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 11c4 6 10 6 14 0M3 11l1 4m-1-4 4 1m10-1-1 4m1-4-4 1M10 3v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="control-label">Give it a swing</span>
+          </button>
+        </div>
+        <p class="interaction-hint">DRAG THE CARD · TAP TO FLIP</p>
+        <span
+          class="sr-only"
+          id="card-status"
+          role="status"
+          aria-live="polite"
+        ></span>
+      </section>
+      <article class="profile">
+        <p class="eyebrow" id="profile-role">· Software Engineer ·</p>
+        <h1 id="profile-name"><span>Minwa</span> <span>Bentley</span></h1>
+        <div class="tagline">
+          <span class="sr-only" id="tagline-accessible"
+            >Curious by nature. Creative by instinct. Engineer by
+            practice.</span
+          >
+          <span id="tagline-text" aria-hidden="true">Curious by nature.</span
+          ><span class="caret" aria-hidden="true"></span>
+        </div>
+        <p class="statement">
+          I enjoy transforming ideas into thoughtfully engineered digital
+          experiences, with an interest in everything from interface design to
+          software architecture.
+        </p>
+        <div class="profile-details">
+          <section class="stack-section">
+            <h2>Stack</h2>
+            <ul class="stack-list">
+              <li>
+                <div class="skill-heading">
+                  <h3>React &amp; Next.js</h3>
+                  <span>FRONT</span>
+                </div>
+                <p>Interfaces designed as systems, not pages.</p>
+              </li>
+              <li>
+                <div class="skill-heading">
+                  <h3>Node.js &amp; Express</h3>
+                  <span>BACK</span>
+                </div>
+                <p>APIs with clear, dependable boundaries.</p>
+              </li>
+              <li>
+                <div class="skill-heading">
+                  <h3>TypeScript</h3>
+                  <span>LANG</span>
+                </div>
+                <p>Types as documentation, and as design.</p>
+              </li>
+            </ul>
+          </section>
+          <section class="exploring-section">
+            <h2>Currently exploring</h2>
+            <ul class="exploring-list">
+              <li>3D Development</li>
+              <li>Rapid Prototyping, Simulation and Modelling</li>
+              <li>AI-assisted product development</li>
+            </ul>
+          </section>
+        </div>
+        <button class="back-link" id="read-back" type="button">
+          Read the back of the card →
+        </button>
+        <div class="contact">
+          <span class="contact-label">CONTACT</span>
+          <a class="email" id="email-link" href="mailto:bentleyminwa@gmail.com"
+            >bentleyminwa@gmail.com</a
+          >
+          <div class="contact-actions">
+            <button class="pill" id="copy-email" type="button">
+              <svg class="action-icon copy-symbol" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M13 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h1" stroke="currentColor" stroke-width="1.5"/></svg><span id="copy-label">Copy email</span
+              ><span id="copy-icon" aria-hidden="true"></span>
+            </button>
+            <button class="pill quiet" id="save-contact" type="button">
+              <svg class="action-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v10m-4-4 4 4 4-4M3 14v3h14v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Save contact
+            </button>
+          </div>
+          <p
+            class="contact-status"
+            id="contact-status"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <span id="copyright">© 2026 Bentley Minwa — one of one</span>
+    </footer>
+    <script type="module" src="./src/scripts/main.js"></script>
+  </body>
+</html>
